@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clawdex Clone - Skill Security Scanner</title>
+    <meta
+      name="description"
+      content="Replicated Clawdex-style scanner with local analysis for skill text, GitHub links, and zip archives."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/" class="logo">
+        <span class="logo-claw">CLAW</span><span class="logo-dex">DEX</span>
+      </a>
+      <a class="nav-link" href="https://clawdex.koi.security/" target="_blank" rel="noreferrer">Original</a>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="hero-logo">
+          <span class="logo-claw">CLAW</span><span class="logo-dex">DEX</span>
+        </div>
+
+        <p class="powered-by">Replica + local analysis extension</p>
+        <p class="tagline">
+          Input a skill name, ClawHub URL, GitHub URL, or a zip archive. Query Clawdex first, then run local static risk checks.
+        </p>
+
+        <div class="mode-toggle">
+          <button class="mode-btn human active" data-mode="human">Human</button>
+          <button class="mode-btn agent" data-mode="agent">Agent</button>
+        </div>
+
+        <div id="human-section">
+          <div class="search-section">
+            <h2 class="section-title">Quick Check (Clawdex + optional local text)</h2>
+            <div class="search-box">
+              <input
+                type="text"
+                class="search-input"
+                id="skill-input"
+                placeholder="Skill name or ClawHub URL"
+              />
+              <button class="search-btn" id="scan-btn">Scan</button>
+            </div>
+            <p class="search-hint">
+              Example: <code>sonoscli</code> or <code>https://www.clawhub.ai/wearekoi/clawdex</code>
+            </p>
+
+            <label class="inline-label" for="skill-text-input">Optional: skill text for local scanning</label>
+            <textarea id="skill-text-input" class="big-textarea" placeholder="Optional skill text..."></textarea>
+
+            <div class="results hidden" id="results"></div>
+          </div>
+
+          <div class="search-section extra-section">
+            <h2 class="section-title">Advanced Sources</h2>
+
+            <label class="inline-label" for="github-input">GitHub URL</label>
+            <div class="search-box">
+              <input
+                type="text"
+                class="search-input"
+                id="github-input"
+                placeholder="https://github.com/owner/repo or blob/tree/raw URL"
+              />
+              <button class="search-btn secondary" id="github-btn">Analyze GitHub</button>
+            </div>
+
+            <label class="inline-label" for="zip-input">Skills archive (zip)</label>
+            <div class="search-box">
+              <input type="file" class="search-input file-input" id="zip-input" accept=".zip,application/zip" />
+              <button class="search-btn secondary" id="zip-btn">Analyze Zip</button>
+            </div>
+          </div>
+
+          <div class="sample-skills">
+            <div class="sample-skill" data-skill="clawdex"><span class="sample-skill-icon">S</span>clawdex</div>
+            <div class="sample-skill" data-skill="sonoscli"><span class="sample-skill-icon">S</span>sonoscli</div>
+            <div class="sample-skill" data-skill="1password"><span class="sample-skill-icon">S</span>1password</div>
+            <div class="sample-skill" data-skill="polymarket-all-in-one"><span class="sample-skill-icon">S</span>polymarket-all-in-one</div>
+          </div>
+        </div>
+
+        <div id="agent-section" class="hidden">
+          <div class="agent-section">
+            <h2 class="section-title">API Usage</h2>
+            <div class="code-block">curl -s "http://localhost:3000/api/skill/clawdex"</div>
+            <div class="code-block">curl -s -X POST "http://localhost:3000/api/check" -H "content-type: application/json" -d '{"skillName":"clawdex","skillText":"name: clawdex"}'</div>
+            <div class="code-block">curl -s -X POST "http://localhost:3000/api/check/github" -H "content-type: application/json" -d '{"githubUrl":"https://github.com/owner/repo"}'</div>
+            <div class="code-block">curl -s -X POST "http://localhost:3000/api/check/archive" -F "archive=@skills.zip"</div>
+            <ol class="agent-steps">
+              <li>Read Clawdex verdict first (benign / malicious / unknown).</li>
+              <li>Read local static findings (dangerous commands, privilege escalation, remote scripts).</li>
+              <li>Require approval for unknown or risky findings.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Local clone for Clawdex-style workflow + offline/static risk checks</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

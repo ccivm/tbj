@@ -1,0 +1,23 @@
+{
+  "name": "skill-safety-checker",
+  "version": "1.0.0",
+  "description": "Website for checking whether a skill definition is potentially unsafe",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "skill",
+    "security",
+    "checker"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "multer": "^2.0.2"
+  }
+}
